@@ -89,12 +89,6 @@ jobs:
           workspaces: waterui
           cache-directories: .cargo-target
 
-      # The native libraries a Linux build of the CLI links, provisioned via Nix.
-      - uses: water-rs/.github/.github/actions/setup-linux-deps@main
-        with:
-          profile: desktop
-          runtime-fonts: "false"
-
       - name: Build the water CLI
         run: cargo build --release --manifest-path waterui/Cargo.toml -p waterui-cli --bin water
 
